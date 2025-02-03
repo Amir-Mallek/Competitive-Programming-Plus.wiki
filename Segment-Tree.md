@@ -236,15 +236,61 @@ int sum_x(int vx, int tlx, int trx, int lx, int rx, int ly, int ry) {
 # Persistent Segment Tree
 
 ```cpp
+//بسم الله الرحمان الرحيم
+//we are the winners
+//we are the champions
+
+#include <bits/stdc++.h>
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+
+using namespace std;
+using namespace __gnu_pbds;
+
+template<class T> using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template<class T> using ordered_multiset = tree<T, null_type, greater_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
+
+#define IOS ios::sync_with_stdio(0); cin.tie(0); cout.tie(0);
+#define ll long long
+#define vi vector<int>
+#define vll vector<long long>
+#define vvi vector<vector<int>>
+#define vvll vector<vector<ll>>
+#define vb vector<bool>
+#define vii vector<pair<int, int>>
+#define vvii vector<vector<pair<int, int>>>
+#define viii vector<tuple<int, int, int>>
+#define pii pair<int, int>
+#define pll pair<ll, ll>
+#define tiii tuple<int, int, int>
+#define tll tuple<ll, ll, ll>
+#define LSOne(S) ((S) & -(S))
+#define fi first
+#define se second
+#define pb push_back
+#define lv (v<<1)
+#define rv ((v<<1)+1)
+#define endl '\n'
+#define debugv(v) for(int i=0;i<(int)v.size();i++){cout<<v[i]<<' ';}cout<<endl;
+#define debugvv(v) for(int j=0;j<(int)v.size();j++){debugv(v[j])}
+
+const ll MOD = 1e9 + 7;
+inline ll mul(ll a1, ll a2) { return a1 * a2 % MOD; }
+inline ll sum(ll a1, ll a2) { return (a1 + a2) % MOD; }
+inline ll sub(ll a1, ll a2) { return (a1 - a2 + MOD) % MOD; }
+
 const int MAXN = 1e5 + 5;
+int n, nb_uni, sorted_a[MAXN], a[MAXN], roots[MAXN],
+t[25*MAXN], tlv[25*MAXN], trv[25*MAXN], curt = 0;
+map<int, int> order;
 
-int n, a[MAXN], t[25*MAXN], tlv[25*MAXN], trv[25*MAXN], curt = 0;
+int combine(int x, int y) {
+    return t[x] + t[y];
+}
 
-int combine(int, int);
-
-int build(int tl = 1, int tr = n) {
+int build(int tl = 1, int tr = nb_uni) {
     if (tl == tr) {
-        t[curt++] = a[tl];
+        t[curt++] = 0;
         return curt-1;
     }
     int tm = (tl + tr) / 2;
@@ -255,21 +301,69 @@ int build(int tl = 1, int tr = n) {
     return myId;
 }
 
-int update(int p, int x, int v, int tl, int tr) {
+int update(int p, int v, int tl = 1, int tr = nb_uni) {
     if (tl == tr) {
-        t[curt++] = x;
-        a[tl] = x;
+        t[curt++] = t[v] + 1;
         return curt-1;
     }
     int tm = (tl + tr) / 2;
     int myId = curt++;
     if (p > tm) {
         tlv[myId] = tlv[v];
-        trv[myId] = update(p, x, trv[v], tm+1, tr);
+        trv[myId] = update(p, trv[v], tm+1, tr);
     } else {
         trv[myId] = trv[v];
-        tlv[myId] = update(p, x, tlv[v], tl, tm);
+        tlv[myId] = update(p, tlv[v], tl, tm);
     }
     t[myId] = combine(tlv[myId], trv[myId]);
+    return myId;
+}
+
+pair<int, int> gibAns(int vl, int vr, int k, int tl = 1, int tr = nb_uni) {
+    if (tl == tr) {
+        return make_pair(sorted_a[tl], t[vr]-t[vl]);
+    }
+    int tm = (tl + tr) / 2;
+    int al_lisar = t[tlv[vr]] - t[tlv[vl]];
+    if (al_lisar >= k) {
+        return gibAns(tlv[vl], tlv[vr], k, tl, tm);
+    }
+    return gibAns(trv[vl], trv[vr], k - al_lisar, tm+1, tr);
+}
+
+int main() {
+    IOS
+    freopen("input.txt", "r", stdin);
+    freopen("output.txt", "w", stdout);
+
+    set<int> uni;
+    int q;
+    cin >> n >> q;
+    for (int i = 1; i <= n; ++i) {
+        cin >> a[i];
+        uni.insert(a[i]);
+    }
+
+    int cur = 1;
+    for (int x : uni) {
+        sorted_a[cur] = x;
+        order[x] = cur++;
+    }
+
+    nb_uni = cur-1;
+
+    roots[0] = build();
+    for (int i = 1; i <= n; ++i) {
+        roots[i] = update(order[a[i]], roots[i-1]);
+    }
+
+    while (q--) {
+        int l, r, k;
+        cin >> l >> r >> k;
+        auto [kth, occ] = gibAns(roots[l-1], roots[r], k);
+        cout << kth << ' ' << occ << endl;
+    }
+
+    return 0;
 }
 ```
