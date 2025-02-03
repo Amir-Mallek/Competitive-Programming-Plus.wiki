@@ -1,6 +1,4 @@
-# Segement Tree
-
-## Basic Segment Tree
+# Basic Segment Tree
 
 ```cpp
 const int MAXN = 1e5+1;
@@ -43,9 +41,9 @@ ll get_ans(int l, int r, int v = 1, int tl = 1, int tr = n) {
 }
 ```
 
-## Merge Segment Tree
+# Merge Segment Tree
 
-### No Update
+## No Update
 
 ```cpp
 const int MAXN = 1e5 + 5;
@@ -97,7 +95,7 @@ void update(int v, int tl, int tr, int pos, int new_val) {
 merge(s1.begin(), s1.end(), s2.begin(), s2.end(), inserter(s3, s3.begin()));
 ```
 
-### With Update
+## With Update
 
 ```cpp
 const int MAXN = 1e5 + 5;
@@ -134,14 +132,14 @@ void update(int pos, int new_val, int v = 1, int tl = 1, int tr = n) {
 }
 ```
 
-### Notes
+## Notes
 
 - case mtaa updates: tejjem tbedel vector b **multiset** hakkeya twalli tejjem taamel updates ala a[i] wtakaad sorted. Sinon tejjem thot ay data structure testhakha.
 - fel case mtaa multiset you can’t get occurrence with the dif of upper and lower bounds
 
-## Lazy Propagation
+# Lazy Propagation
 
-### **Assignment of value p on segment [L, R]**
+## **Assignment of value p on segment [L, R]**
 
 ```cpp
 void push(int v) {
@@ -168,7 +166,7 @@ void update(int v, int tl, int tr, int l, int r, int new_val) {
 }
 ```
 
-### **Adding value p on segment [L, R]**
+## **Adding value p on segment [L, R]**
 
 ```cpp
 void push(int v) {
@@ -195,7 +193,7 @@ void update(int v, int tl, int tr, int l, int r, int addend) {
 }
 ```
 
-### Notes
+## Notes
 
 - lezem ki bech taamel fonction testaamel el tree lezem taamel fiha push bech taamel el updates al vertex wakt li testhakou.
 - ofc mouch bedharoura ken addition tejjem tkoun el operation haja okhra wel lazy structure okhra
@@ -204,7 +202,7 @@ void update(int v, int tl, int tr, int l, int r, int addend) {
 - problem 610E behi bech yhottek tkhammem btarika jdida w tzid tkhammem al warka akthar
 (elli fih alphabet w sub seq)
 
-## 2D segment Tree
+# 2D segment Tree
 
 ```cpp
 void build_y(int vx, int lx, int rx, int vy, int ly, int ry) {
@@ -250,7 +248,7 @@ int sum_x(int vx, int tlx, int trx, int lx, int rx, int ly, int ry) {
 }
 ```
 
-## Persistent Segment Tree
+# Persistent Segment Tree
 
 ```cpp
 const int MAXN = 1e5 + 5;
