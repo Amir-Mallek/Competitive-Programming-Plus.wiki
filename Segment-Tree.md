@@ -142,54 +142,39 @@ void update(int pos, int new_val, int v = 1, int tl = 1, int tr = n) {
 ## **Assignment of value p on segment [L, R]**
 
 ```cpp
-void push(int v) {
-    if (marked[v]) {
-        t[v*2] = t[v*2+1] = t[v];
-        marked[v*2] = marked[v*2+1] = true;
-        marked[v] = false;
-    }
-}
-
-void update(int v, int tl, int tr, int l, int r, int new_val) {
-    if (l > r) 
-        return;
-    if (l == tl && tr == r) {
-        t[v] = new_val;
-        marked[v] = true;
-    } else {
-        push(v);
+void push(int v, int tl, int tr) {
+    if (mark[v] != -1) {
+        mark[v*2] = mark[v*2+1] = mark[v];
         int tm = (tl + tr) / 2;
-        update(v*2, tl, tm, l, min(r, tm), new_val);
-        update(v*2+1, tm+1, tr, max(l, tm+1), r, new_val);
-				t[v] = combine(t[2*v], t[2*v+1]);
+        t[2*v] = (tm - tl + 1) * mark[v];
+        t[2*v+1] = (tr - (tm+1) + 1) * mark[v];
+        mark[v] = -1;
     }
 }
-```
 
-## **Adding value p on segment [L, R]**
-
-```cpp
-void push(int v) {
-    t[v*2] += lazy[v];
-    lazy[v*2] += lazy[v];
-    t[v*2+1] += lazy[v];
-    lazy[v*2+1] += lazy[v];
-    lazy[v] = 0;
-}
-
-void update(int v, int tl, int tr, int l, int r, int addend) {
-    if (l > r) 
-        return;
-    if (l == tl && tr == r) {
-        t[v] += addend;
-        lazy[v] += addend;
+// l and r are ONE-INDEXED
+void update(int l, int r, int x, int v = 1, int tl = 1, int tr = n) {
+    if (l > r) return;
+    if (tl == l && tr == r) {
+        t[v] = (tr - tl + 1) * x;
+        mark[v] = x;
     } else {
-        push(v);
+        push(v, tl, tr);
         int tm = (tl + tr) / 2;
-        update(v*2, tl, tm, l, min(r, tm), addend);
-        update(v*2+1, tm+1, tr, max(l, tm+1), r, addend);
-        t[v] = max(t[v*2], t[v*2+1]);
+        update(l, min(r, tm), x, 2*v, tl, tm);
+        update(max(l, tm+1), r, x, 2*v+1, tm+1, tr);
+        t[v] = t[2*v] + t[2*v+1];
     }
+}
+
+// l and r are ONE-INDEXED
+ll get_ans(int l, int r, int v = 1, int tl = 1, int tr = n) {
+    if (l > r) return 0ll;
+    if (tl == l && tr == r) return t[v];
+    push(v, tl, tr);
+    int tm = (tl + tr) / 2;
+    return get_ans(l, min(r, tm), 2*v, tl, tm) +
+        get_ans(max(l, tm+1), r, 2*v+1, tm+1, tr);
 }
 ```
 
