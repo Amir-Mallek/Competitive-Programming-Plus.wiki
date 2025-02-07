@@ -35,7 +35,7 @@ while (q--) {
 }
 ```
 
-## Mo’s Algorithm
+# Mo’s Algorithm
 
 ```cpp
 void remove(int);  // TODO: remove value at idx from data structure
