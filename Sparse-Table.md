@@ -1,3 +1,5 @@
+# Range min/max in O(1)
+
 ```cpp
 const int MAXN = 1e5 + 5;
 const int LOG = 17;
