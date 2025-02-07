@@ -7,7 +7,7 @@
 - The height of each component with root in the left half of the diameter (i.e., dist(a,d)<dist(d,b) is at most the distance of the root of the component from the left end of the diameter.
 - All trees are bipartite tejjem tekhtar ay node thotha fi grp0 w takaad talterni.
 
-![image.png](Graph%20Theory%201480fb35675881e5a865f5425301ea2e/image.png)
+![](https://github.com/Amir-Mallek/Competitive-Programming-Plus/blob/main/images/graph1.png)
 
 ## Heavy Light Decomposition
 
@@ -343,4 +343,4 @@ void find_bridges() {
 
 ## DFS Tree Properties
 
-![image.png](Graph%20Theory%201480fb35675881e5a865f5425301ea2e/image%201.png)
+![](https://github.com/Amir-Mallek/Competitive-Programming-Plus/blob/main/images/graph2.png)
