@@ -1,6 +1,6 @@
 # Trees
 
-## Diameter:
+## Diameter
 
 - *Run a DFS from any node P. Let A be a node whose distance from node P is maximized. Run another DFS from node A Let B be a node whose distance from node A is maximized. A→B is a diameter.*
 - For each node i, let's find a node j such that dist(i,j) is maximum. *Claim: j=A or j=B always works.*
@@ -116,7 +116,7 @@ int main() {
 
 # General Graph
 
-## LCA:
+## LCA
 
 ```cpp
 int n, l;
@@ -169,7 +169,7 @@ void preprocess(int root) {
 }
 ```
 
-## Euler Path/Cycle:
+## Euler Path/Cycle
 
 ```cpp
 vector<unordered_set<int>> adj;
