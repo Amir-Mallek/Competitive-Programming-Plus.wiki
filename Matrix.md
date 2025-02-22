@@ -1,4 +1,4 @@
-# Matrix implementation:
+# Matrix implementation
 
 ```cpp
 const ll MOD = 1e9 + 7;
@@ -24,7 +24,7 @@ public:
 };
 ```
 
-# Matrix Exponentiation:
+# Matrix Exponentiation
 
 ```cpp
 Matrix expo_power(Matrix a, ll k) {
