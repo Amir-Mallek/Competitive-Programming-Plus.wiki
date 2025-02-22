@@ -4,6 +4,8 @@
 const int MAXN = 1e5 + 5, BLOCK = 317;
 int a[MAXN], b[BLOCK];
 
+// 0 indexed kolchay khir khtr taksam ala BLOCK
+
 int n, q;
 for (int i = 0; i < n; ++i) {
     b[i / BLOCK] += a[i];
@@ -19,17 +21,26 @@ while (q--) {
             sum += a[i];
         }
     } else {
-        // akra hseb l fi awel interval
-        int endbl = (bl+1) * BLOCK;
-        for (int i = l; i < endbl; ++i) {
-            sum += a[i];
+        if (l == bl*BLOCK) {
+            // l fi awel lblock
+            sum += b[bl];
+        } else {
+            for (int i = l; i < (bl+1)*BLOCK; ++i) {
+                sum += a[i];
+            }
         }
+
         for (int i = bl+1; i <= br-1; ++i) {
             sum += b[i];
         }
-         // akra hseb r fi okhor interval 
-        for (int i = br*BLOCK; i <= r; ++i) {
-            sum += a[i];
+
+        if (r == (br+1)*BLOCK-1) {
+            // r fi okher lblock
+            sum += b[br];
+        } else {
+            for (int i = br*BLOCK; i <= r; ++i) {
+                sum += a[i];
+            }
         }
     }
 }
